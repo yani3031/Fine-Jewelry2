@@ -1,0 +1,162 @@
+/* ---------- Inner pages ---------- */
+.page-main .container { padding-top: 137px; padding-bottom: 98px; }
+.page-title { font: 700 42px/52px var(--font-display); }  /* (90, 261) */
+
+/* Service detail rows */
+.detail-row {
+  position: relative;
+  height: var(--h);
+  margin-top: var(--mt);
+}
+/* row 1: image (91,343) 574x438 · text (720,428) */
+.detail-row:nth-of-type(1) { --mt: 30px;  --h: 438px; --img-x: 1px;   --img-w: 574px; --img-h: 438px; --txt-x: 630px; --txt-y: 85px; --txt-w: 597px; --p2-w: 610px; --p2-gap: 16px; }
+/* row 2: text (90,887) · image (785,865) 555x408 */
+.detail-row:nth-of-type(2) { --mt: 84px;  --h: 408px; --img-x: 695px; --img-w: 555px; --img-h: 408px; --txt-x: 0;     --txt-y: 22px; --txt-w: 610px; }
+/* row 3: image (90,1379) 555x409 · text (720,1457) */
+.detail-row:nth-of-type(3) { --mt: 106px; --h: 409px; --img-x: 0;     --img-w: 555px; --img-h: 409px; --txt-x: 630px; --txt-y: 78px; --txt-w: 620px; --p2-w: 620px; --p2-gap: 37px; }
+
+.detail-row > img {
+  position: absolute;
+  left: var(--img-x);
+  top: 0;
+  width: var(--img-w);
+  height: var(--img-h);
+  object-fit: cover;
+}
+.detail-copy {
+  position: absolute;
+  left: var(--txt-x);
+  top: var(--txt-y);
+  width: var(--txt-w);
+}
+.detail-copy h2 { font: 700 42px/52px var(--font-display); }
+.detail-copy p {
+  font: 400 22px/36px var(--font-body);
+  color: rgba(43, 32, 36, 0.6);
+}
+.detail-copy h2 + p { width: 610px; margin: 18px 0 0 1px; }
+.detail-copy p + p { width: var(--p2-w); margin-top: var(--p2-gap); }
+
+/* Quote block: text (435,1907) w570 · button (611,2014) */
+.quote-block { margin-top: 119px; }
+.quote-block p {
+  width: 570px;
+  margin-left: 345px;
+  font: 400 30px/35px var(--font-display);
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+.quote-block .btn { display: block; margin: 37px 0 0 521px; }
+
+/* Related cards: (90,2215) and (744,2215), 596x340 image */
+.related-grid { position: relative; height: 444px; margin-top: 155px; }
+.related-card {
+  position: absolute;
+  top: 0;
+  width: 597px;
+  height: 444px;
+  color: var(--ink);
+}
+.related-card:nth-child(1) { left: 0; }
+.related-card:nth-child(2) { left: 654px; width: 596px; }
+.related-card img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 596px;
+  height: 340px;
+  object-fit: cover;
+}
+.related-card:nth-child(1) img { left: 1px; }
+.related-card h3 {
+  position: absolute;
+  top: 359px;
+  left: 0;
+  font: 700 42px/52px var(--font-display);
+  white-space: nowrap;
+}
+.related-card .btn-text { position: absolute; top: 422px; left: 0; }
+
+/* Back button row: "Back to Home" (643, 2804) */
+.back-wrap { position: relative; height: 46px; margin-top: 145px; }
+.back-wrap .btn-home { position: absolute; left: 553px; top: 0; }
+.back-wrap .js-back-button { position: absolute; left: 378px; top: 0; }  /* extra, not in Figma */
+
+/* Gallery (no dedicated frame: reuses the home Instagram block) */
+main .instagram-section { padding-bottom: 98px; }
+main .instagram-section .back-wrap { margin-top: 70px; }
+
+/* ---------- Contact (frame 5:94, 1440x1063) ---------- */
+.contact-page .container { padding-top: 127px; padding-bottom: 39px; }
+.contact-page .page-title { font: 400 50px/62px var(--font-display); color: #000; }
+
+.contact-layout { position: relative; height: 565px; margin-top: 18px; }
+
+.contact-map {                /* map (90, 331) 601x565, radius 23 */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 601px;
+  height: 565px;
+}
+.contact-map-glow {           /* blurred brown glow (144, 447) 477x496 */
+  position: absolute;
+  left: 54px;
+  top: 116px;
+  width: 477px;
+  height: 496px;
+  border-radius: 238.5px;
+  background: rgba(82, 60, 30, 0.2);
+  filter: blur(70px);
+}
+.contact-map-img {
+  position: absolute;
+  inset: 0;
+  width: 601px;
+  height: 565px;
+  border-radius: 23px;
+  object-fit: cover;
+}
+.contact-map-pin {            /* pin (404, 371.37) 24x17.27 */
+  position: absolute;
+  left: 314px;
+  top: 40.37px;
+  width: 24px;
+  height: 17.27px;
+}
+
+.contact-list { position: absolute; left: 653px; top: 39px; }  /* x=743, y=370 */
+.contact-group + .contact-group { margin-top: 45px; }
+.contact-group h4 { font: 500 28px/42px var(--font-body); color: var(--ink); }
+.contact-group:nth-child(2) h4 { color: #000; }
+.contact-group p {
+  font: 400 22px/42px var(--font-body);
+  color: rgba(43, 32, 36, 0.6);
+  white-space: nowrap;
+}
+.contact-group .social-icons { margin-top: 15px; }
+
+.contact-page .back-wrap { margin-top: 82px; }
+.contact-page .back-wrap .btn-home { left: 552px; }   /* Figma: x=642 on this frame */
+.contact-page .back-wrap .js-back-button { left: 377px; }
+.page-contact .header .container { left: -1px; }       /* Figma header on this frame sits 1px left */
+
+/* ---------- 404 (frame 322:3, 1440x1063) ---------- */
+.page-404-content { position: relative; height: 580px; overflow: hidden; }
+
+.page-404-inner {             /* "404" (497, 398) Inter SemiBold 200 */
+  position: absolute;
+  left: calc(50% - 207px);
+  top: 180px;
+  display: block;
+  width: 414px;
+  height: 208px;
+  font: 600 200px/normal 'Inter', sans-serif;
+  color: #000;
+}
+.spark { position: absolute; width: 133px; height: 154px; color: #000; }
+.spark svg { display: block; width: 100%; height: 100%; }
+.spark-left  { left: -96px; top: 176px; }   /* star (401, 574) */
+.spark-right { left: 399px; top: -50px; }   /* star (896, 348) */
+
+.page-404-content .js-back-button { position: absolute; left: calc(50% - 77px); top: 480px; }  /* extra, not in Figma */

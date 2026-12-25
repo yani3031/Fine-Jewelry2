@@ -1,0 +1,14 @@
+/* Design tokens (colors, fonts, breakpoint) */
+
+$breakpoint-desktop: 1280px;   /* below this width the fluid fallback layout is used */
+
+:root {
+  --bg: #faf7f0;
+  --ink: #2b2024;
+  --brown: #523c1e;
+  --gold: #b68341;
+
+  --font-display: 'Old Standard TT', serif;
+  --font-body: 'Heebo', sans-serif;
+  --font-alt: 'Playfair Display', serif;
+}

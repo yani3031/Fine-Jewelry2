@@ -1,0 +1,152 @@
+/* ---------- Hero (124–971) ---------- */
+.hero,
+.hero .container { height: 847px; }
+
+.hero-content {               /* title (90, 341) 64/76, w555 */
+  position: absolute;
+  left: 90px;
+  top: 217px;
+  width: 555px;
+}
+.hero-title { font: 400 64px/76px var(--font-display); }
+
+.hero-buttons {               /* button y=605; "Gallery" x=285 */
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 36px;
+}
+.hero-buttons .btn-text { gap: 13px; margin-top: 12px; }
+
+.hero-image-wrapper {         /* group (743, 145) 597.23 x 572 */
+  position: absolute;
+  left: 743px;
+  top: 21px;
+  width: 597.23px;
+  height: 572px;
+}
+.hero-image-wrapper img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Services (971–2701) ---------- */
+.services .container { padding-bottom: 139px; }
+
+.service-row {
+  position: relative;
+  height: var(--h);
+  margin-top: var(--mt);
+}
+/* row 1: image (90,1070) 574x438 · text (743,1141) */
+.service-row:nth-of-type(1) { --h: 438px; --mt: 37px; --img-x: 0;     --txt-x: 653px; --txt-y: 71px; --txt-w: 597px; --btn-gap: 39px; }
+/* row 2: image (766,1601) 574x435 · text (90,1672) w634 */
+.service-row:nth-of-type(2) { --h: 435px; --mt: 93px; --img-x: 676px; --txt-x: 0;     --txt-y: 71px; --txt-w: 634px; --btn-gap: 34px; }
+/* row 3: image (90,2128) 574x434 · text (742,2195) */
+.service-row:nth-of-type(3) { --h: 434px; --mt: 92px; --img-x: 0;     --txt-x: 652px; --txt-y: 67px; --txt-w: 597px; --btn-gap: 40px; }
+
+.service-img {
+  position: absolute;
+  left: var(--img-x);
+  top: 0;
+  width: 574px;
+  height: 100%;
+}
+.service-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.service-content {
+  position: absolute;
+  left: var(--txt-x);
+  top: var(--txt-y);
+  width: var(--txt-w);
+}
+.service-content h3 { font: 700 42px/52px var(--font-display); }
+.service-content p {
+  margin-top: 18px;
+  font: 400 22px/36px var(--font-body);
+  color: rgba(43, 32, 36, 0.6);
+}
+.service-content .btn { display: block; margin-top: var(--btn-gap); }
+
+/* ---------- CTA banner (2701–3184) ---------- */
+.cta-banner .container { height: 483px; }
+
+.cta-wrapper {
+  position: relative;
+  height: 483px;
+  background: var(--ink);
+}
+.cta-image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 601px;
+  height: 483px;
+}
+.cta-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.cta-content {                /* heading (743, 2778) */
+  position: absolute;
+  left: 653px;
+  top: 77px;
+  width: 455px;
+}
+.cta-content h2 { font: 700 44px/54px var(--font-display); color: var(--bg); }
+.cta-content p {
+  width: 427px;
+  margin-top: 26px;
+  font: 400 22px/35px var(--font-body);
+  letter-spacing: 0.22px;
+  color: rgba(250, 247, 240, 0.7);
+}
+.cta-content .btn { margin-top: 60px; }
+
+/* ---------- Instagram (3313–4010) ---------- */
+.instagram-section { padding-top: 129px; }
+
+.insta-grid {                 /* 487 | 244 | 487, gaps 16 */
+  display: flex;
+  gap: 16px;
+  height: 450px;
+  margin-top: 27px;
+}
+.insta-item { overflow: hidden; }
+.insta-item img { width: 100%; height: 100%; object-fit: cover; }
+.insta-item.large { width: 487px; height: 450px; }
+.insta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 244px;
+}
+.insta-item.small:nth-child(1) { height: 218px; }
+.insta-item.small:nth-child(2) { height: 217px; }
+
+/* button centred on the frame (centre = 720.5) */
+.insta-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 50px -100px 0 -89px;
+}
+
+/* ---------- About (4145–4858) ---------- */
+.about { padding-top: 135px; }
+
+.about-wrapper {
+  position: relative;
+  height: 618px;
+  margin-top: 33px;
+}
+.about-image { width: 577px; height: 618px; }
+.about-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.about-content {              /* text (719, 4265) w530 */
+  position: absolute;
+  left: 629px;
+  top: 25px;
+  width: 530px;
+}
+.about-content p {
+  font: 400 22px/35px var(--font-body);
+  letter-spacing: 0.22px;
+  color: rgba(43, 32, 36, 0.75);
+}
+.about-content p + p { margin-top: 30px; }
+.about-content .social-icons { margin-top: 39px; }
