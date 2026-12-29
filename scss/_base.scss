@@ -1,0 +1,218 @@
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: none; }
+button { font: inherit; border: 0; cursor: pointer; }
+
+/* Frame is 1440 wide: 90px left margin, content 1250px, 100px right margin */
+.container {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 100px 0 90px;
+}
+
+.text-center { text-align: center; }
+
+/* ---------- Headings ---------- */
+.section-title { font: 400 50px/62px var(--font-display); }
+
+/* Titles centred on the 1440 frame (centre = 719.5) */
+.section-title.text-center { margin: 0 -99px 0 -90px; }
+
+
+
+/* ---------- Buttons ---------- */
+/* 155 x 46, Old Standard TT 18/22 */
+.btn {
+  display: inline-block;
+  width: 155px;
+  height: 46px;
+  padding: 12px 0;
+  background: var(--brown);
+  color: var(--bg);
+  font: 400 18px/22px var(--font-display);
+  text-align: center;
+  white-space: nowrap;
+}
+.btn-wide  { width: 218px; }
+.btn-light { background: var(--bg); color: var(--ink); }
+
+/* "Back to Home" is set in Playfair Display in the design: text 112x24 at +23px */
+.btn-home {
+  padding: 11px 20px 11px 23px;
+  font: 400 18px/24px var(--font-alt);
+  text-align: left;
+}
+
+/* Text link with arrow (hero "Gallery →", "Read more →") */
+.btn-text {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  font: 400 18px/22px var(--font-display);
+  color: var(--ink);
+}
+.btn-text::after {
+  content: "";
+  flex: none;
+  width: 20.83px;
+  height: 16.8px;
+  margin-top: 2.6px;
+  background: url("../картинки/arrow.svg") no-repeat 0 0 / 100% 100%;
+}
+
+/* Social icons: 20x20, 20px gap (twitter, facebook, instagram) */
+.social-icons { display: flex; align-items: flex-start; gap: 20px; }
+.social-icons a { display: block; width: 20px; height: 20px; }
+.social-icons img { width: 20px; height: 20px; object-fit: cover; }
+
+/* ---------- Header (0–124) ---------- */
+.header,
+.header .container { height: 124px; }
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.logo {                       /* FJ  (90, 50)  31/38 bold */
+  display: block;
+  padding-top: 50px;
+  font: 700 31px/38px var(--font-display);
+  color: var(--ink);
+}
+
+.nav-links {                  /* Home 665 · Services 781 · Gallery 917 · About 1044 · button 1185 */
+  display: flex;
+  align-items: flex-start;
+  gap: 70px;
+  padding-top: 47px;
+}
+.nav-links a { display: block; }
+.nav-links a:not(.btn) {
+  margin-top: 11px;           /* text y = 58 */
+  font: 400 18px/22px var(--font-display);
+  color: var(--ink);
+  white-space: nowrap;
+}
+/* fixed widths from the design so the right-aligned items land on x = 665 / 781 / 917 / 1044 */
+.nav-links li:nth-child(1) a { width: 46px; }
+.nav-links li:nth-child(2) a { width: 66px; }
+.nav-links li:nth-child(3) a { width: 57px; }
+.nav-links li:nth-child(4) a { width: 71px; }
+
+/* ---------- Footer ---------- */
+.footer .container { padding-top: 61px; padding-bottom: 55px; }
+
+.footer-cta {                 /* "Contact us" button (643, 4919) */
+  display: flex;
+  justify-content: center;
+  margin: 0 -100px 0 -89px;
+}
+
+.footer-grid {                /* columns at x = 165 / 664 / 924 */
+  display: grid;
+  grid-template-columns: 499px 260px 1fr;
+  margin-top: 221px;
+  padding-left: 75px;
+}
+.footer h3 { font: 700 31px/41px var(--font-alt); color: var(--ink); }
+
+.footer-about p {
+  width: 405px;
+  margin-top: 24px;
+  font: 400 18px/30px var(--font-body);
+  letter-spacing: 0.18px;
+  color: rgba(43, 32, 36, 0.75);
+}
+.footer-links { margin-top: 24px; }
+.footer-links a {
+  display: block;
+  font: 400 18px/26px var(--font-body);
+  letter-spacing: 0.18px;
+  color: var(--ink);
+}
+.footer-links a + a { margin-top: 42px; }
+
+.footer-contacts { margin-top: 22px; }
+.footer-contact {
+  position: relative;
+  display: block;
+  padding-left: 29px;
+  color: var(--ink);
+  letter-spacing: 0.18px;
+}
+.footer-contact::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  background: no-repeat 0 0 / 24px 24px;
+}
+.footer-contact--mail {       /* icon (924, 5249) · text (953, 5250) Heebo */
+  height: 27px;
+  padding-top: 1px;
+  font: 400 18px/26px var(--font-body);
+}
+.footer-contact--mail::before  { background-image: url("../картинки/Message.png"); }
+.footer-contact--phone {      /* icon (924, 5319) · text (953, 5320) Lato */
+  height: 24px;
+  margin-top: 43px;
+  padding-top: 1px;
+  font: 400 18px/22px 'Lato', sans-serif;
+}
+.footer-contact--phone::before { background-image: url("../картинки/Phone.png"); }
+.footer-contacts .social-icons { margin-top: 47px; }
+
+/* ---------- Menu: hover underline, ring on click ---------- */
+.nav-toggle { display: none; }
+.nav-links a { position: relative; }
+.nav-links a::after {            /* underline */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after { transform: scaleX(1); }
+.nav-links a::before {           /* ring */
+  content: "";
+  position: absolute;
+  inset: -8px -12px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  opacity: 0;
+  transform: scale(1.25);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+}
+.nav-links a.btn::before { inset: -5px; border-radius: 0; }
+.nav-links a.ring::before,
+.nav-links a:active::before { opacity: 1; transform: scale(1); }

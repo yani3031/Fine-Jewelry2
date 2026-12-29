@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Fine Jewelry — main stylesheet
+   Built 1:1 from the Figma frames (desktop, 1440px wide).
+   Compile:  npm run sass     (watch: npm run sass:watch)
+   ========================================================================== */
+
+@use "variables";    /* colors, fonts, breakpoint */
+@use "base";         /* reset, buttons, social icons, header, footer */
+@use "home";         /* hero, services, CTA, Instagram, About */
+@use "pages";        /* service pages, gallery, contact, 404 */
+@use "responsive";   /* keep last: overrides the desktop rules */

@@ -7,14 +7,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Lato:wght@400&family=Old+Standard+TT:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="main.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/main.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     <header class="header">
         <div class="container">
             <a href="index.html" class="logo">FJ</a>
-            <nav>
+            <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+            <nav id="site-nav">
                 <ul class="nav-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="index.html#services">Services</a></li>
@@ -28,17 +29,17 @@
     <main>
         <section class="instagram-section">
             <div class="container">
-                <h1 class="section-title text-center">Connect with us on<br>Instagram</h1>
+                <h1 class="section-title text-center">Connect us on<br>Instagram</h1>
                 <div class="insta-grid">
                     <div class="insta-item large">
-                        <img src="necklace on woman.png" alt="Necklace on woman">
+                        <img src="картинки/necklace on woman.png" alt="Necklace on woman">
                     </div>
                     <div class="insta-col">
-                        <div class="insta-item small"><img src="necklace.png" alt="Necklace"></div>
-                        <div class="insta-item small"><img src="ring on hand.png" alt="Ring on hand"></div>
+                        <div class="insta-item small"><img src="картинки/necklace.png" alt="Necklace"></div>
+                        <div class="insta-item small"><img src="картинки/ring on hand.png" alt="Ring on hand"></div>
                     </div>
                     <div class="insta-item large">
-                        <img src="diamond ring.png" alt="Diamond ring">
+                        <img src="картинки/diamond ring.png" alt="Diamond ring">
                     </div>
                 </div>
                 <div class="insta-btn-wrapper">

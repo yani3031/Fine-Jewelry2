@@ -1,0 +1,143 @@
+@use "variables" as *;
+
+/* ==========================================================================
+   Fallback for screens narrower than the 1440 design: fluid, stacked layout.
+   ========================================================================== */
+@media (max-width: $breakpoint-desktop) {
+  .container { padding: 0 32px; }
+
+  .header,
+  .header .container { height: auto; }
+  .header .container { flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .logo, .nav-links { padding-top: 0; }
+  .nav-links { flex-wrap: wrap; align-items: center; gap: 24px; }
+  .nav-links a:not(.btn) { margin-top: 0; }
+  .nav-links li a:not(.btn) { width: auto; }
+
+  .section-title.text-center,
+  .insta-btn-wrapper,
+  .footer-cta { margin-left: 0; margin-right: 0; }
+
+  .hero, .hero .container { height: auto; }
+  .hero .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; padding-top: 48px; padding-bottom: 64px; }
+  .hero-content, .hero-image-wrapper { position: static; width: auto; }
+  .hero-title { font-size: 48px; line-height: 58px; }
+  .hero-image-wrapper { width: min(100%, 597px); height: auto; aspect-ratio: 597 / 572; }
+
+  .services .container { padding-bottom: 80px; }
+  .service-row, .detail-row { display: flex; flex-direction: column; gap: 24px; height: auto; margin-top: 48px; }
+  .service-row:nth-of-type(n), .detail-row:nth-of-type(n) { margin-top: 48px; }
+  .service-img, .service-content, .detail-copy { position: static; width: 100%; }
+  .service-img { height: auto; aspect-ratio: 574 / 436; }
+  .detail-row > img { position: static; width: 100%; height: auto; aspect-ratio: 574 / 438; }
+  .detail-copy p + p { width: auto; }
+  .detail-copy h2 + p { width: auto; margin-left: 0; }
+
+  .cta-banner .container { height: auto; }
+  .cta-wrapper { display: flex; flex-direction: column; height: auto; }
+  .cta-image { position: static; width: 100%; height: auto; aspect-ratio: 601 / 483; }
+  .cta-content { position: static; width: auto; padding: 40px 32px; }
+  .cta-content p { width: auto; }
+
+  .instagram-section { padding-top: 80px; }
+  .insta-grid { flex-wrap: wrap; height: auto; }
+  .insta-item.large { width: calc(50% - 8px); height: auto; aspect-ratio: 1; }
+  .insta-col { width: 100%; flex-direction: row; }
+  .insta-item.small:nth-child(n) { flex: 1; height: auto; aspect-ratio: 1; }
+
+  .about { padding-top: 80px; }
+  .about-wrapper { display: flex; flex-direction: column; gap: 32px; height: auto; }
+  .about-image { width: 100%; height: auto; aspect-ratio: 577 / 618; }
+  .about-content { position: static; width: auto; }
+
+  .footer .container { padding-bottom: 40px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 64px; padding-left: 0; }
+  .footer-about p { width: auto; }
+
+  .page-main .container { padding-top: 64px; }
+  .quote-block { margin-top: 64px; }
+  .quote-block p { width: auto; margin-left: 0; }
+  .quote-block .btn { margin: 32px auto 0; }
+  .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; height: auto; margin-top: 64px; }
+  .related-card, .related-card:nth-child(n) { position: static; width: auto; height: auto; }
+  .related-card img, .related-card:nth-child(n) img { position: static; width: 100%; height: auto; aspect-ratio: 596 / 340; }
+  .related-card h3, .related-card .btn-text { position: static; margin-top: 16px; }
+  .back-wrap { display: flex; justify-content: center; gap: 20px; height: auto; margin-top: 64px; }
+  .back-wrap .btn-home, .back-wrap .js-back-button { position: static; }
+
+  .contact-page .container { padding-top: 64px; }
+  .contact-layout { display: flex; flex-wrap: wrap; gap: 40px; height: auto; }
+  .contact-map { position: relative; width: min(100%, 601px); height: auto; aspect-ratio: 601 / 565; }
+  .contact-list { position: static; }
+  .contact-page .back-wrap { margin-top: 48px; }
+
+  .page-404 { height: auto; }
+  .page-404-content { width: 100%; height: 640px; }
+}
+
+/* ---------- 404 below the desktop width ---------- */
+@media (max-width: $breakpoint-desktop) {
+  .page-404-content { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 96px; height: 100vh; min-height: 480px; overflow: hidden; }
+  .page-404-inner { position: relative; left: auto; top: auto; width: auto; height: auto; font-size: clamp(96px, 28vw, 200px); line-height: 1.1; }
+  .spark { width: .665em; height: .77em; }
+  .spark-left { left: -.3em; top: .85em; }
+  .spark-right { left: auto; right: -.3em; top: -.3em; }
+  .page-404-content .js-back-button { position: static; }
+}
+
+/* ---------- Phones: burger menu, one column ---------- */
+@media (max-width: 767px) {
+  .container { padding: 0 20px; }
+  .header .container { padding-top: 16px; padding-bottom: 16px; gap: 0; }
+  .page-contact .header .container { left: 0; }
+
+  .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 0 9px; background: none; color: var(--ink); }
+  .nav-toggle span { display: block; height: 2px; background: currentColor; transition: transform .3s, opacity .3s; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .header nav { width: 100%; max-height: 0; overflow: hidden; visibility: hidden; transition: max-height .35s ease, visibility .35s; }
+  .header nav.open { max-height: 420px; visibility: visible; }
+  .nav-links { flex-direction: column; align-items: center; gap: 28px; padding: 28px 0 12px; }
+
+  .hero .container { flex-direction: column; padding-top: 32px; padding-bottom: 48px; }
+  .hero-title { font-size: clamp(28px, 9vw, 48px); line-height: 1.2; }
+  .hero-image-wrapper { width: 100%; }
+
+  .section-title, .contact-page .page-title { font-size: 36px; line-height: 44px; }
+  .page-title, .service-content h3, .detail-copy h2 { font-size: 30px; line-height: 38px; }
+  .service-content p, .detail-copy p, .about-content p, .cta-content p { font-size: 18px; line-height: 30px; }
+
+  .cta-content { padding: 32px 20px; }
+  .cta-content h2 { font-size: clamp(26px, 8vw, 44px); line-height: 1.25; }
+  .cta-content .btn { margin-top: 32px; }
+
+  .insta-grid, .insta-col { flex-direction: column; flex-wrap: nowrap; width: 100%; gap: 16px; }
+  .insta-item.large, .insta-item.small:nth-child(n) { flex: none; width: 100%; height: auto; aspect-ratio: 1; }
+
+  .quote-block p { font-size: 24px; line-height: 32px; }
+  .related-grid { grid-template-columns: 1fr; }
+  .related-card h3 { font-size: 30px; line-height: 38px; white-space: normal; }
+  .back-wrap { flex-wrap: wrap; }
+  .contact-map { width: 100%; }
+  .contact-list { width: 100%; }
+  .contact-group p { white-space: normal; overflow-wrap: anywhere; font-size: 18px; line-height: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a::before, .nav-links a::after, .nav-toggle span, .header nav { transition: none !important; }
+}
+
+@media (max-width: $breakpoint-desktop) {
+  .contact-map-img { width: 100%; height: 100%; }
+  .contact-map-pin { left: 52.25%; top: 7.15%; }
+  .contact-map-glow { left: 9%; top: 20%; width: 80%; height: 80%; }
+  .contact-page { overflow: hidden; }
+  .contact-list { min-width: 0; max-width: 100%; }
+  .related-card h3 { white-space: normal; }
+}
+
+@media (max-width: 1439px) {
+  .page-404 { overflow: hidden; }
+}
